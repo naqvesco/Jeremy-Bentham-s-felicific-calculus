@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felicific Calculus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap');
+
+  :root {
+    --ink: #1a1209;
+    --paper: #f5eed8;
+    --aged: #e8dbb8;
+    --sepia: #8b6914;
+    --rust: #c0392b;
+    --gold: #d4a017;
+    --shadow: rgba(26,18,9,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Courier Prime', monospace;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(139,105,20,0.08) 28px),
+      radial-gradient(ellipse at 20% 10%, rgba(212,160,23,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(192,57,43,0.05) 0%, transparent 60%);
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px double var(--sepia);
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--sepia);
+    margin-top: 0.4rem;
+  }
+
+  .action-section {
+    margin-bottom: 2rem;
+  }
+
+  label.main-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.4rem;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--sepia);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    padding: 0.3rem 0;
+    outline: none;
+  }
+
+  input[type="text"]::placeholder { color: rgba(139,105,20,0.4); }
+
+  .dimensions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .dim {
+    background: rgba(255,255,255,0.35);
+    border: 1px solid var(--aged);
+    border-left: 4px solid var(--sepia);
+    padding: 1rem 1.2rem;
+    transition: border-left-color 0.2s, background 0.2s;
+  }
+
+  .dim:hover {
+    background: rgba(255,255,255,0.55);
+    border-left-color: var(--gold);
+  }
+
+  .dim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+
+  .dim-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .dim-latin {
+    font-style: italic;
+    font-size: 0.72rem;
+    color: var(--sepia);
+  }
+
+  .dim-val {
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 2ch;
+    text-align: right;
+  }
+
+  .dim-desc {
+    font-size: 0.72rem;
+    color: #5a4010;
+    margin-bottom: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .slider-label {
+    font-size: 0.65rem;
+    color: var(--sepia);
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    flex: 1;
+    height: 4px;
+    background: var(--aged);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--sepia);
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    box-shadow: 0 1px 4px var(--shadow);
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    background: var(--gold);
+    transform: scale(1.2);
+  }
+
+  .polarity {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .polarity label {
+    font-size: 0.72rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink);
+  }
+
+  .result-section {
+    border: 2px solid var(--sepia);
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .result-section::before {
+    content: '✦';
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 0.5rem;
+    color: var(--sepia);
+    font-size: 1rem;
+  }
+
+  .result-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.5rem;
+  }
+
+  .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    transition: color 0.4s;
+  }
+
+  .verdict {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+    transition: color 0.4s;
+  }
+
+  .breakdown {
+    margin-top: 1.2rem;
+    font-size: 0.72rem;
+    color: var(--sepia);
+    line-height: 1.8;
+    border-top: 1px solid var(--aged);
+    padding-top: 0.8rem;
+    text-align: left;
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem 1.5rem;
+  }
+
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .formula-line {
+    margin-top: 0.8rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--aged);
+    font-size: 0.68rem;
+    color: #7a5c18;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.65rem;
+    color: var(--sepia);
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  .pos { color: #2d6a2d; }
+  .neg { color: var(--rust); }
+  .neu { color: var(--sepia); }
+
+  /* track fill for range */
+  input[type="range"]::-moz-range-progress { background: var(--sepia); height: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Jeremy Bentham, 1789</div>
+    <h1>Felicific Calculus</h1>
+    <div class="subtitle">A moral arithmetic for the measurement of pleasure & pain</div>
+  </header>
+
+  <div class="action-section">
+    <label class="main-label" for="action">Action under consideration</label>
+    <input type="text" id="action" placeholder="e.g. Implement a four-day work week…">
+  </div>
+
+  <div class="dimensions" id="dims"></div>
+
+  <div class="result-section">
+    <div class="result-label">Hedonic Score</div>
+    <div class="score-display" id="score">0</div>
+    <div class="verdict" id="verdict">—</div>
+    <div class="breakdown">
+      <div class="breakdown-grid" id="breakdown-grid"></div>
+      <div class="formula-line" id="formula-line"></div>
+    </div>
+  </div>
+
+  <footer>
+    "Nature has placed mankind under the governance of two sovereign masters, pain and pleasure."
+  </footer>
+</div>
+
+<script>
+const DIMS = [
+  {
+    id: 'intensity',
+    name: 'Intensity',
+    latin: 'intensitas',
+    desc: 'How strong is the pleasure or pain? A mild satisfaction vs. profound joy.',
+    low: 'Trivial',
+    high: 'Extreme'
+  },
+  {
+    id: 'duration',
+    name: 'Duration',
+    latin: 'diuturnitas',
+    desc: 'How long does the sensation last? A moment vs. a lifetime.',
+    low: 'Fleeting',
+    high: 'Lifelong'
+  },
+  {
+    id: 'certainty',
+    name: 'Certainty',
+    latin: 'certitudo',
+    desc: 'How likely is the pleasure/pain to occur at all?',
+    low: 'Improbable',
+    high: 'Guaranteed'
+  },
+  {
+    id: 'propinquity',
+    name: 'Propinquity',
+    latin: 'propinquitas',
+    desc: 'How near in time? Immediate gratification vs. distant future reward.',
+    low: 'Remote',
+    high: 'Immediate'
+  },
+  {
+    id: 'fecundity',
+    name: 'Fecundity',
+    latin: 'fecunditas',
+    desc: 'How likely to produce further pleasures of the same kind?',
+    low: 'Sterile',
+    high: 'Generative'
+  },
+  {
+    id: 'purity',
+    name: 'Purity',
+    latin: 'puritas',
+    desc: 'How unlikely to be followed by sensations of the opposite kind?',
+    low: 'Impure',
+    high: 'Pure'
+  },
+  {
+    id: 'extent',
+    name: 'Extent',
+    latin: 'extensio',
+    desc: 'How many people are affected? Self only vs. all of society.',
+    low: 'One person',
+    high: 'Multitudes'
+  }
+];
+
+const state = {};
+DIMS.forEach(d => { state[d.id] = { value: 5, polarity: 'pleasure' }; });
+
+function buildUI() {
+  const container = document.getElementById('dims');
+  DIMS.forEach(dim => {
+    const el = document.createElement('div');
+    el.className = 'dim';
+    el.innerHTML = `
+      <div class="dim-header">
+        <div>
+          <span class="dim-name">${dim.name}</span>
+          <span class="dim-latin"> — ${dim.latin}</span>
+        </div>
+        <div class="dim-val" id="val-${dim.id}">5</div>
+      </div>
+      <div class="dim-desc">${dim.desc}</div>
+      <div class="slider-row">
+        <span class="slider-label">${dim.low}</span>
+        <input type="range" min="1" max="10" value="5" id="slider-${dim.id}">
+        <span class="slider-label">${dim.high}</span>
+      </div>
+      <div class="polarity">
+        <label>
+          <input type="radio" name="pol-${dim.id}" value="pleasure" checked> Pleasure
+        </label>
+        <label>
+          <input type="radio" name="pol-${dim.id}" value="pain"> Pain
+        </label>
+      </div>
+    `;
+    container.appendChild(el);
+
+    el.querySelector(`#slider-${dim.id}`).addEventListener('input', e => {
+      state[dim.id].value = +e.target.value;
+      document.getElementById(`val-${dim.id}`).textContent = e.target.value;
+      recalc();
+    });
+
+    el.querySelectorAll(`input[name="pol-${dim.id}"]`).forEach(r => {
+      r.addEventListener('change', e => {
+        state[dim.id].polarity = e.target.value;
+        recalc();
+      });
+    });
+  });
+}
+
+function recalc() {
+  let total = 0;
+  const parts = [];
+
+  DIMS.forEach(dim => {
+    const s = state[dim.id];
+    const signed = s.polarity === 'pleasure' ? s.value : -s.value;
+    total += signed;
+    parts.push({ name: dim.name, value: signed });
+  });
+
+  const scoreEl = document.getElementById('score');
+  const verdictEl = document.getElementById('verdict');
+  const grid = document.getElementById('breakdown-grid');
+  const formula = document.getElementById('formula-line');
+
+  scoreEl.textContent = (total > 0 ? '+' : '') + total;
+
+  if (total > 35) {
+    scoreEl.className = 'score-display pos';
+    verdictEl.className = 'verdict pos';
+    verdictEl.textContent = 'Strongly commended — pursue without hesitation';
+  } else if (total > 15) {
+    scoreEl.className = 'score-display pos';
+    verdictEl.className = 'verdict pos';
+    verdictEl.textContent = 'Net pleasure — the action is morally sound';
+  } else if (total > 0) {
+    scoreEl.className = 'score-display pos';
+    verdictEl.className = 'verdict pos';
+    verdictEl.textContent = 'Marginally pleasurable — proceed with reflection';
+  } else if (total === 0) {
+    scoreEl.className = 'score-display neu';
+    verdictEl.className = 'verdict neu';
+    verdictEl.textContent = 'Indifferent — neither pleasure nor pain prevails';
+  } else if (total > -15) {
+    scoreEl.className = 'score-display neg';
+    verdictEl.className = 'verdict neg';
+    verdictEl.textContent = 'Marginally painful — consider alternatives';
+  } else if (total > -35) {
+    scoreEl.className = 'score-display neg';
+    verdictEl.className = 'verdict neg';
+    verdictEl.textContent = 'Net pain — the action is morally suspect';
+  } else {
+    scoreEl.className = 'score-display neg';
+    verdictEl.className = 'verdict neg';
+    verdictEl.textContent = 'Strongly condemned — avoid';
+  }
+
+  grid.innerHTML = parts.map(p => `
+    <div class="breakdown-row">
+      <span>${p.name}</span>
+      <span class="${p.value > 0 ? 'pos' : p.value < 0 ? 'neg' : ''}">${p.value > 0 ? '+' : ''}${p.value}</span>
+    </div>
+  `).join('');
+
+  const formulaStr = parts.map(p => (p.value > 0 ? '+' : '') + p.value).join(' ');
+  formula.textContent = `Σ = ${formulaStr} = ${(total > 0 ? '+' : '') + total}  |  Max: ±70`;
+}
+
+buildUI();
+recalc();
+</script>
+</body>
+</html>
